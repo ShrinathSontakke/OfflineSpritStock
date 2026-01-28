@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Daily Sales Report - {{ date|date:"Y-m-d" }}</title>
+    {{ css_styles|safe }}
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="main-title">
+                <h1 class="sales-report-title">Sales Report</h1>
+                <h3 class="report-subtitle">Daily Sales Report - {{ date|date:"M j, Y" }}</h3>
+            </div>
+            <div class="company-info">
+                <h2 class="company-name">{{ company_name }}</h2>
+            </div>
+        </div>
+    </header>
+
+    {% if sales_data.has_data %}
+        <section class="summary-section">
+            <div class="summary-grid">
+            </div>
+        </section>
+
+        {% for category, category_data in sales_data.categories.items %}
+            {% if not forloop.first %}
+                <div class="page-break"></div>
+            {% endif %}
+            <section class="category-section">
+                <div class="category-header">
+                    <span class="category-icon category-{{ category|lower|cut:" " }}"></span>
+                    <h2>{{ category }}</h2>
+                </div>
+
+                <table class="category-table">
+                    <thead>
+                        <tr class="main-header">
+                            <th class="brand-col">Brand/Product</th>
+                            {% if category == "Liquor" %}
+                                <th class="summary-col" colspan="7">Opening Stock</th>
+                                <th class="summary-col" colspan="7">Received</th>
+                                <th class="summary-col" colspan="7">Withdrawn</th>
+                                <th class="summary-col" colspan="7">Closing Stock</th>
+                            {% elif category == "Beer" %}
+                                <th class="summary-col" colspan="3">Opening Stock</th>
+                                <th class="summary-col" colspan="3">Received</th>
+                                <th class="summary-col" colspan="3">Withdrawn</th>
+                                <th class="summary-col" colspan="3">Closing Stock</th>
+                            {% else %}
+                                <th class="summary-col" colspan="3">Opening Stock</th>
+                                <th class="summary-col" colspan="3">Received</th>
+                                <th class="summary-col" colspan="3">Withdrawn</th>
+                                <th class="summary-col" colspan="3">Closing Stock</th>
+                            {% endif %}
+                            <th class="payout-col">Payout</th>
+                        </tr>
+                        <tr class="size-header">
+                            <th class="brand-col"></th>
+                            {% if category == "Liquor" %}
+                                <th class="size-col">2L</th>
+                                <th class="size-col">L</th>
+                                <th class="size-col">F</th>
+                                <th class="size-col">H</th>
+                                <th class="size-col">N</th>
+                                <th class="size-col">90</th>
+                                <th class="size-col">60</th>
+                            {% elif category == "Beer" %}
+                                <th class="size-col">650</th>
+                                <th class="size-col">550</th>
+                                <th class="size-col">350</th>
+                            {% else %}
+                                <th class="size-col">F</th>
+                                <th class="size-col">N</th>
+                                <th class="size-col">90</th>
+                            {% endif %}
+                            
+                            {% if category == "Liquor" %}
+                                <th class="size-col">2L</th>
+                                <th class="size-col">L</th>
+                                <th class="size-col">F</th>
+                                <th class="size-col">H</th>
+                                <th class="size-col">N</th>
+                                <th class="size-col">90</th>
+                                <th class="size-col">60</th>
+                            {% elif category == "Beer" %}
+                                <th class="size-col">650</th>
+                                <th class="size-col">550</th>
+                                <th class="size-col">350</th>
+                            {% else %}
+                                <th class="size-col">F</th>
+                                <th class="size-col">N</th>
+                                <th class="size-col">90</th>
+                            {% endif %}
+                            
+                            {% if category == "Liquor" %}
+                                <th class="size-col">2L</th>
+                                <th class="size-col">L</th>
+                                <th class="size-col">F</th>
+                                <th class="size-col">H</th>
+                                <th class="size-col">N</th>
+                                <th class="size-col">90</th>
+                                <th class="size-col">60</th>
+                            {% elif category == "Beer" %}
+                                <th class="size-col">650</th>
+                                <th class="size-col">550</th>
+                                <th class="size-col">350</th>
+                            {% else %}
+                                <th class="size-col">F</th>
+                                <th class="size-col">N</th>
+                                <th class="size-col">90</th>
+                            {% endif %}
+                            
+                            {% if category == "Liquor" %}
+                                <th class="size-col">2L</th>
+                                <th class="size-col">L</th>
+                                <th class="size-col">F</th>
+                                <th class="size-col">H</th>
+                                <th class="size-col">N</th>
+                                <th class="size-col">90</th>
+                                <th class="size-col">60</th>
+                            {% elif category == "Beer" %}
+                                <th class="size-col">650</th>
+                                <th class="size-col">550</th>
+                                <th class="size-col">350</th>
+                            {% else %}
+                                <th class="size-col">F</th>
+                                <th class="size-col">N</th>
+                                <th class="size-col">90</th>
+                            {% endif %}
+                            
+                            <th class="payout-col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in category_data.items %}
+                            <tr class="product-row">
+                                <td class="brand-name">{{ item.product }}</td>
+                                
+                                <!-- Opening Stock by Size -->
+                                {% for variant in item.variant_details %}
+                                    <td class="size-value">{{ variant.opening_qty|floatformat:0 }}</td>
+                                {% endfor %}
+                                
+                                <!-- Received by Size -->
+                                {% for variant in item.variant_details %}
+                                    <td class="size-value">{{ variant.received_qty|floatformat:0 }}</td>
+                                {% endfor %}
+                                
+                                <!-- Withdrawn by Size -->
+                                {% for variant in item.variant_details %}
+                                    <td class="size-value">{{ variant.withdrawn_qty|floatformat:0 }}</td>
+                                {% endfor %}
+                                
+                                <!-- Closing Stock by Size -->
+                                {% for variant in item.variant_details %}
+                                    <td class="size-value">{{ variant.closing_qty|floatformat:0 }}</td>
+                                {% endfor %}
+                                
+                                <td class="payout-value">{{ item.withdrawn_amount|floatformat:2 }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                
+                <!-- Section Summary Line -->
+                <div class="section-summary">
+                    <span class="summary-item">Products: {{ category_data.item_count }}</span>
+                    <span class="summary-separator">|</span>
+                    <span class="summary-item">Sales: {{ category_data.totals.sales_value_total|floatformat:2 }}</span>
+                    <span class="summary-separator">|</span>
+                    <span class="summary-item">Profit: {{ category_data.totals.profit_total|floatformat:2 }}</span>
+                </div>
+            </section>
+        {% endfor %}
+
+        <div class="page-break"></div>
+        <section class="grand-totals">
+            <div class="totals-title">🏆 Grand Totals</div>
+            <div class="totals-grid">
+                <div class="total-item">
+                    <span class="total-label">Total Opening Stock:</span>
+                    <span class="total-value">{{ sales_data.grand_totals.opening_stock_count|floatformat:0 }}</span>
+                </div>
+                <div class="total-item">
+                    <span class="total-label">Total Received:</span>
+                    <span class="total-value">{{ sales_data.grand_totals.received_count|floatformat:0 }}</span>
+                </div>
+                <div class="total-item">
+                    <span class="total-label">Total Withdrawn:</span>
+                    <span class="total-value">{{ sales_data.grand_totals.withdrawn_count|floatformat:0 }}</span>
+                </div>
+                <div class="total-item">
+                    <span class="total-label">Total Closing Stock:</span>
+                    <span class="total-value">{{ sales_data.grand_totals.closing_stock_count|floatformat:0 }}</span>
+                </div>
+                <div class="total-item">
+                    <span class="summary-label">Total Sales Value:</span>
+                    <span class="summary-value">{{ sales_data.grand_totals.sales_value_total|floatformat:2 }}</span>
+                </div>
+                <div class="total-item">
+                    <span class="summary-label">Total Profit:</span>
+                    <span class="summary-value">{{ sales_data.grand_totals.profit_total|floatformat:2 }}</span>
+                </div>
+            </div>
+        </section>
+    {% else %}
+        <p>No sales records were found for {{ date|date:"F j, Y" }}.</p>
+    {% endif %}
+
+    <footer>
+        <div class="footer-content">
+            <p>Generated on {{ generation_date|date:"M j, Y" }}</p>
+        </div>
+    </footer>
+</body>
+</html>

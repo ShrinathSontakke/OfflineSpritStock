@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Sitemap location (if you have one)
+# Sitemap: https://yourdomain.com/sitemap.xml
+
+# Favicon location
+# https://yourdomain.com/favicon.ico

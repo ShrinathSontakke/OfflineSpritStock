@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Spirit Stock - New Manager Registration</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7fafc;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        .header {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            padding: 40px 0;
+            text-align: center;
+        }
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .content {
+            padding: 40px;
+            text-align: center;
+        }
+        .content h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .content p {
+            color: #718096;
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+        .user-info {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #6e8efb;
+        }
+        .user-info h3 {
+            color: #2d3748;
+            margin: 0 0 15px 0;
+            font-size: 18px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            color: #718096;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .info-value {
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .action-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 20px 0;
+            transition: transform 0.2s ease;
+        }
+        .action-button:hover {
+            transform: translateY(-2px);
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #718096;
+            font-size: 12px;
+            background: #f9f9f9;
+        }
+        .priority-badge {
+            display: inline-block;
+            background: #4ecdc4;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .shop-info {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        .shop-info h4 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+        }
+        .shop-info p {
+            margin: 0;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">SPIRIT STOCK</div>
+        </div>
+
+        <div class="content">
+            <div class="priority-badge">MANAGER REQUEST</div>
+            <h2>New Manager Registration</h2>
+            <p>A new manager has registered for your shop and verified their account. Action required.</p>
+
+            <div class="shop-info">
+                <h4>Shop Information</h4>
+                <p><strong>Shop Name:</strong> {{ user.shop_name }}</p>
+            </div>
+
+            <div class="user-info">
+                <h3>Manager Details</h3>
+                <div class="info-row">
+                    <span class="info-label">Name:</span>
+                    <span class="info-value">{{ user.first_name }} {{ user.last_name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email:</span>
+                    <span class="info-value">{{ user.email }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Username:</span>
+                    <span class="info-value">{{ user.username }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Role:</span>
+                    <span class="info-value">{{ user.get_role_display }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Registration Date:</span>
+                    <span class="info-value">{{ user.date_joined|date:"M d, Y H:i" }}</span>
+                </div>
+            </div>
+
+            <p><strong>Action Required:</strong> Please review and approve/reject this manager registration.</p>
+            
+            <a href="{{ approval_panel_url }}" class="action-button">Review Request</a>
+
+            <p style="margin-top: 25px; font-size: 14px; color: #a0aec0;">
+                This is an automated notification. Please do not reply to this email.
+            </p>
+        </div>
+
+        <div class="footer">
+            © {{ year }} Spirit Stock. All rights reserved.<br>
+            <small>This is an automated message, please do not reply.</small>
+        </div>
+    </div>
+</body>
+</html>
